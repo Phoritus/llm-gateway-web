@@ -10,7 +10,8 @@ with one fixed rubric so that versions can be compared.
 | Version | PR | First impression | Path to action | Hierarchy | Brand | Motion | Accessibility | Responsive | Empty states | Total /40 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | v0.1 | #1 | 1 | 2 | 4 | 4 | 2 | 4 | 4 | 1 | 22 |
-| v0.2 | landing page | 4 | 5 | 4 | 4 | 4 | 4 | 4 | 1 | 30 |
+| v0.2 | #4 | 4 | 5 | 4 | 4 | 4 | 4 | 4 | 1 | 30 |
+| v0.3 | auth split layout | 4 | 5 | 4 | 4 | 4 | 4 | 4 | 1 | 30 |
 
 What moved from v0.1 to v0.2:
 
@@ -26,6 +27,11 @@ What moved from v0.1 to v0.2:
 - **Empty states stay at 1.** Overview, Usage, Logs and Settings are still
   placeholders on `main`. Open PRs #2 and #3 fill them.
 
+What moved from v0.2 to v0.3: no score. Sign-in and sign-up now show the
+relay beside the form at desktop width, so the step from the landing page to
+an account looks like the same product. That is continuity, which this rubric
+does not measure. Mobile keeps the single column.
+
 ## Next
 
 Ordered by what a new user meets first.
@@ -33,8 +39,7 @@ Ordered by what a new user meets first.
 1. **Land PRs #2 and #3.** They write the Overview, Usage, Logs, Settings and
    Account pages. The Overview link is now `/overview`, so the get-started
    sequence there should link back to it.
-2. **Auth pages.** Split layout at desktop width. The form on the left, a
-   still relay panel on the right, so sign-up continues the landing page.
+2. **Auth pages.** Done in v0.3.
 3. **Action responses in the dashboard.** The relay line drawing on save, a
    check when a key test passes, numbers that count up on Overview, skeleton
    rows in place of "Loading".

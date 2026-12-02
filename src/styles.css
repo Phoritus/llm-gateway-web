@@ -20,11 +20,13 @@
   --color-fault: #b23a2b;
   --color-fault-soft: #f8e7e4;
 
-  --text-xs: 0.8125rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.75rem;
+  /* Pixels, not rem: the root is 14px, so rem would shrink the documented
+     13 / 14 / 16 / 20 / 28 scale by an eighth. */
+  --text-xs: 13px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 20px;
+  --text-xl: 28px;
 
   --radius-control: 6px;
   --radius-panel: 10px;
@@ -95,7 +97,7 @@
 }
 
 .rise {
-  animation: rise 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: rise 500ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   animation-delay: calc(var(--i, 0) * 60ms);
 }
 
@@ -108,28 +110,30 @@
 .board-status { display: grid; justify-items: end; }
 .board-status > * { grid-area: 1 / 1; white-space: nowrap; }
 
+/* Statuses animate colour, never opacity or transform: either would move the
+   text to a GPU layer, where Chrome on Windows draws it blurred. */
 @keyframes board-waiting {
-  0%, 24% { opacity: 1; }
-  27%, 100% { opacity: 0; }
+  0%, 24% { color: var(--color-muted); }
+  27%, 100% { color: transparent; }
 }
 @keyframes board-waiting-2 {
-  0%, 30% { opacity: 1; }
-  33%, 100% { opacity: 0; }
+  0%, 30% { color: var(--color-muted); }
+  33%, 100% { color: transparent; }
 }
 @keyframes board-failed {
-  0%, 26% { opacity: 0; transform: translateY(6px); }
-  30%, 92% { opacity: 1; transform: none; }
-  100% { opacity: 0; }
+  0%, 26% { color: transparent; }
+  30%, 92% { color: var(--color-fault); }
+  100% { color: transparent; }
 }
 @keyframes board-trying {
-  0%, 32% { opacity: 0; transform: translateY(6px); }
-  35%, 55% { opacity: 1; transform: none; }
-  58%, 100% { opacity: 0; }
+  0%, 32% { color: transparent; }
+  35%, 55% { color: var(--color-caution); }
+  58%, 100% { color: transparent; }
 }
 @keyframes board-answered {
-  0%, 57% { opacity: 0; transform: translateY(6px); }
-  61%, 92% { opacity: 1; transform: none; }
-  100% { opacity: 0; }
+  0%, 57% { color: transparent; }
+  61%, 92% { color: var(--color-relay); }
+  100% { color: transparent; }
 }
 @keyframes board-num-failed {
   0%, 26% { background: var(--color-line); color: var(--color-ink); }
@@ -142,15 +146,15 @@
   100% { background: var(--color-line); color: var(--color-ink); }
 }
 @keyframes board-trail {
-  0%, 62% { opacity: 0; transform: translateY(4px); }
-  68%, 92% { opacity: 1; transform: none; }
-  100% { opacity: 0; }
+  0%, 62% { color: transparent; background: transparent; }
+  68%, 92% { color: var(--color-ink); background: var(--color-relay-soft); }
+  100% { color: transparent; background: transparent; }
 }
 
-.board-waiting { opacity: 0; animation-name: board-waiting; }
-.board-waiting-2 { opacity: 0; animation-name: board-waiting-2; }
+.board-waiting { color: transparent; animation-name: board-waiting; }
+.board-waiting-2 { color: transparent; animation-name: board-waiting-2; }
 .board-failed { animation-name: board-failed; }
-.board-trying { opacity: 0; animation-name: board-trying; }
+.board-trying { color: transparent; animation-name: board-trying; }
 .board-answered { animation-name: board-answered; }
 .board-num-failed { animation-name: board-num-failed; }
 .board-num-answered { animation-name: board-num-answered; }

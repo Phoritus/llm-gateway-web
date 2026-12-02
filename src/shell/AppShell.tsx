@@ -4,6 +4,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { clsx } from "clsx";
 import {
   Activity,
+  BookOpen,
   Gauge,
   KeyRound,
   LogOut,
@@ -29,6 +30,7 @@ const primary = [
 ] as const;
 
 const secondary = [
+  { to: "/docs", label: "Docs", icon: BookOpen },
   { to: "/settings", label: "Settings", icon: Settings },
   { to: "/account", label: "Account", icon: UserRound },
 ] as const;

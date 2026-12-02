@@ -1,4 +1,4 @@
-import { createRootRoute, createRoute, createRouter, Outlet, redirect } from "@tanstack/react-router";
+import { createRootRoute, createRoute, createRouter, lazyRouteComponent, Outlet, redirect } from "@tanstack/react-router";
 import { ApiError } from "@/api/client";
 import { meQuery, queryClient } from "@/api/queries";
 import { AppShell } from "@/shell/AppShell";
@@ -21,6 +21,12 @@ const root = createRootRoute({ component: Outlet, notFoundComponent: NotFound })
 const token = (s: Record<string, unknown>) => ({ token: typeof s.token === "string" ? s.token : "" });
 
 const landing = createRoute({ getParentRoute: () => root, path: "/", component: LandingPage });
+
+// The docs carry their Markdown and its parser, so they load only when opened.
+const docsChunk = () => import("@/features/docs/routes");
+const docs = createRoute({ getParentRoute: () => root, path: "/docs", component: lazyRouteComponent(docsChunk, "DocsLayout") });
+const docsHome = createRoute({ getParentRoute: () => docs, path: "/", component: lazyRouteComponent(docsChunk, "DocsHome") });
+const docPage = createRoute({ getParentRoute: () => docs, path: "$", component: lazyRouteComponent(docsChunk, "DocView") });
 
 const publicLayout = createRoute({ getParentRoute: () => root, id: "public", component: AuthLayout });
 
@@ -58,6 +64,7 @@ const routeEditor = createRoute({ getParentRoute: () => app, path: "/routes/$rou
 
 const tree = root.addChildren([
   landing,
+  docs.addChildren([docsHome, docPage]),
   publicLayout.addChildren([login, signup, forgot, reset, verify]),
   app.addChildren([
     page("/overview", OverviewPage),

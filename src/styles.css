@@ -166,3 +166,64 @@
     transition: none !important;
   }
 }
+
+/* Docs pages (/docs). Markdown from the gateway repo renders into .doc-prose,
+   so its elements are styled here rather than one component at a time. */
+.doc-prose {
+  font-size: var(--text-base);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+.doc-prose > :first-child { margin-top: 0; }
+.doc-prose h1 { font-size: var(--text-xl); margin-bottom: 0.75rem; letter-spacing: -0.01em; }
+.doc-prose h2 { font-size: var(--text-lg); margin-top: 3rem; margin-bottom: 0.75rem; }
+.doc-prose h3 { font-size: var(--text-base); margin-top: 2rem; margin-bottom: 0.5rem; }
+.doc-prose h1 + p { color: var(--color-muted); font-size: 17px; }
+.doc-prose p, .doc-prose ul, .doc-prose ol, .doc-prose blockquote { margin-block: 0.875rem; max-width: 68ch; }
+.doc-prose ul { list-style: disc; padding-left: 1.25rem; }
+.doc-prose ol { list-style: decimal; padding-left: 1.4rem; }
+.doc-prose li + li { margin-top: 0.3rem; }
+.doc-prose li::marker { color: var(--color-muted); }
+.doc-prose strong { font-weight: 600; }
+.doc-prose a { color: var(--color-relay); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in oklab, var(--color-relay) 40%, transparent); }
+.doc-prose a:hover { text-decoration-color: currentColor; }
+.doc-prose blockquote { border-left: 2px solid var(--color-relay); padding-left: 1rem; color: var(--color-muted); }
+.doc-prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: color-mix(in oklab, var(--color-ink) 6%, transparent);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+.doc-prose h2 code, .doc-prose h3 code { font-size: 0.9em; }
+
+.doc-anchor {
+  margin-left: 0.4em;
+  color: var(--color-muted);
+  text-decoration: none !important;
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+.group:hover > .doc-anchor, .doc-anchor:focus-visible { opacity: 1; }
+
+.doc-code {
+  margin-block: 1.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+.doc-code pre {
+  overflow-x: auto;
+  padding: 0.875rem 1rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+.doc-table { margin-block: 1.25rem; overflow-x: auto; }
+.doc-table table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.doc-table th { text-align: left; font-weight: 600; white-space: nowrap; }
+.doc-table th, .doc-table td { padding: 0.5rem 1rem 0.5rem 0; border-bottom: 1px solid var(--color-line); vertical-align: top; }
+.doc-table tr:last-child td { border-bottom: 0; }

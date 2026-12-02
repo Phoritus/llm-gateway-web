@@ -14,6 +14,7 @@ with one fixed rubric so that versions can be compared.
 | v0.3 | #5 | 4 | 5 | 4 | 4 | 4 | 4 | 4 | 1 | 30 |
 | v0.4 | #6 | 4 | 5 | 4 | 4 | 4 | 4 | 4 | 1 | 30 |
 | v0.5 | crisp text | 4 | 5 | 4 | 5 | 4 | 4 | 4 | 1 | 31 |
+| v0.6 | #8 | 4 | 5 | 4 | 5 | 4 | 4 | 4 | 1 | 31 |
 
 What moved from v0.1 to v0.2:
 
@@ -43,6 +44,12 @@ What moved from v0.4 to v0.5: brand consistency, 4 to 5. The type tokens
 were in rem on a 14px root, so every page set its documented 13 / 14 / 16 /
 20 / 28 px scale an eighth too small (labels at 11.4px). They are now pixels,
 and the landing board no longer blurs its text on Windows.
+
+What moved from v0.5 to v0.6: no score. The docs now live at `/docs`,
+reached from the landing header (from 640 px up), the landing footer and the
+dashboard sidebar. The scored screens are unchanged except the landing
+header, which still fits on one line at 390 px. The docs pages were checked at
+1440, 1024 and 390 px in light and dark mode, and by keyboard.
 
 ## Next
 

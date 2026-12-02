@@ -89,6 +89,32 @@ Route editor:
   Options  Free tiers first [on]   Cache [auto ▾]   Long chats [reorder ▾]   Max tries [3]
 ```
 
+Docs (`/docs`), public and outside the dashboard shell:
+
+```
+┌──────────────────────────────────────────────────────────────────────┐
+│ LLM Gateway | Docs                                 Sign in [Sign up] │
+├────────────────┬──────────────────────────────────┬──────────────────┤
+│ [Filter pages /]│ Docs / How-to / Page 4 of 15    │ On this page     │
+│ Start          │ Set up failover                  │ ▌Add a credential│
+│ ● 1 Getting…   │ Lead sentence, muted.            │  Create a route  │
+│ │ 2 How the…   │ ## Add a credential …            │  Put free first  │
+│ How-to         │ [ shell            Copy ]        │                  │
+│ ● 4 Set up…    │ [Previous]          [Next]       │                  │
+└────────────────┴──────────────────────────────────┴──────────────────┘
+```
+
+- The pages come from the gateway repo's `docs/`. `scripts/sync-docs.mjs`
+  copies them in, and the menu is built from the table in its `README.md`.
+- The reading order is a real sequence, so the sidebar draws it as numbered
+  stops on one line, the relay again. The current page's stop is filled.
+- The reading column stays under 68 characters. Doc body text is 16 px on a
+  1.6 line height, the one place long prose is read.
+- "On this page" follows the scroll and shows from 1280 px. Below 768 px the
+  sidebar becomes an "All pages" disclosure.
+- Every code block has its language and a Copy button. Heading anchors appear
+  on hover. Nothing else on these pages moves.
+
 ## Words
 
 - **Names from the user's side:** "Provider keys" (the API's credentials),

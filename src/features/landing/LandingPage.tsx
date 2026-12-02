@@ -56,6 +56,9 @@ export function LandingPage() {
           LLM Gateway
         </Link>
         <nav aria-label="Account" className="flex items-center gap-2">
+          <Link to="/docs" className="hidden px-3 text-sm font-medium text-muted hover:text-ink sm:block">
+            Docs
+          </Link>
           {me ? (
             <Link to="/overview" className={primaryLink}>
               <Gauge size={16} aria-hidden className="mr-1.5" />
@@ -155,7 +158,9 @@ export function LandingPage() {
 
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-280 flex-wrap items-center justify-between gap-4 px-5 py-6 text-xs text-muted md:px-8">
-          <span>LLM Gateway</span>
+          <Link to="/docs" className="hover:text-ink">
+            Documentation
+          </Link>
           <span>Self-hosted. Your keys stay on your server.</span>
         </div>
       </footer>

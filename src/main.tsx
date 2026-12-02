@@ -14,7 +14,7 @@ const publicPaths = ["/", "/login", "/signup", "/forgot-password", "/reset-passw
 // sends the person to sign in and back to where they were.
 setUnauthorizedHandler(() => {
   const here = router.state.location;
-  if (publicPaths.includes(here.pathname)) return;
+  if (publicPaths.includes(here.pathname) || here.pathname.startsWith("/docs")) return;
   queryClient.clear();
   void router.navigate({ to: "/login", search: { next: here.href } });
 });

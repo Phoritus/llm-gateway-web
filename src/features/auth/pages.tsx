@@ -10,7 +10,7 @@ import { AuthHeading } from "./AuthLayout";
 const link = "font-medium text-relay underline-offset-4 hover:underline";
 
 function safeNext(next: string | undefined): string {
-  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
+  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/overview";
 }
 
 export function LoginPage() {
@@ -269,7 +269,7 @@ export function VerifyEmailPage() {
     return (
       <div>
         <AuthHeading title="Address confirmed">Your account is ready.</AuthHeading>
-        <Button variant="primary" onClick={() => void navigate({ to: "/" })}>
+        <Button variant="primary" onClick={() => void navigate({ to: "/overview" })}>
           Continue
         </Button>
       </div>

@@ -17,6 +17,7 @@ the next one starts. Status reflects this repo's `main`.
 | 8 | Usage | Range and route filter, totals, daily chart, by-model table, budget meter, recent requests | todo |
 | 9 | Logs | Logging state, route filter, expandable request and response, load more, delete all | todo |
 | 10 | Settings and account | The whole-document settings form; change password; sign out everywhere | todo |
+| 7a | Landing page | Public `/` explains the gateway with the animated relay demo; dashboard moves to `/overview`; signed-in visitors see "Open dashboard" | done |
 | 11 | Production serving | Caddy serves `dist/` at `/` with SPA fallback, `/api` and `/v1` proxied; `PUBLIC_BASE_URL` = the public origin | open (backend repo: `deploy/`) |
 | 12 | End-to-end tests | Playwright against `make run` and the mock provider: sign-up to first call | open |
 

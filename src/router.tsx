@@ -14,10 +14,13 @@ import { LogsPage } from "@/features/logs/LogsPage";
 import { SettingsPage } from "@/features/settings/SettingsPage";
 import { AccountPage } from "@/features/account/AccountPage";
 import { NotFound } from "@/shell/NotFound";
+import { LandingPage } from "@/features/landing/LandingPage";
 
 const root = createRootRoute({ component: Outlet, notFoundComponent: NotFound });
 
 const token = (s: Record<string, unknown>) => ({ token: typeof s.token === "string" ? s.token : "" });
+
+const landing = createRoute({ getParentRoute: () => root, path: "/", component: LandingPage });
 
 const publicLayout = createRoute({ getParentRoute: () => root, id: "public", component: AuthLayout });
 
@@ -54,9 +57,10 @@ const page = <P extends string>(path: P, component: () => React.ReactNode) =>
 const routeEditor = createRoute({ getParentRoute: () => app, path: "/routes/$routeId", component: RouteEditorPage });
 
 const tree = root.addChildren([
+  landing,
   publicLayout.addChildren([login, signup, forgot, reset, verify]),
   app.addChildren([
-    page("/", OverviewPage),
+    page("/overview", OverviewPage),
     page("/routes", RoutesPage),
     routeEditor,
     page("/provider-keys", CredentialsPage),

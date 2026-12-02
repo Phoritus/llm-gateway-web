@@ -1,5 +1,5 @@
 import { Link, Outlet } from "@tanstack/react-router";
-import { RelayDemo } from "@/features/landing/RelayDemo";
+import { DepartureBoard } from "@/features/landing/DepartureBoard";
 
 export function AuthLayout() {
   return (
@@ -16,7 +16,7 @@ export function AuthLayout() {
       <aside className="hidden place-items-center border-l border-line bg-surface px-10 md:grid">
         <div className="w-full max-w-[420px]">
           <p className="mb-6 text-lg font-semibold leading-snug">When a provider fails, the next one answers.</p>
-          <RelayDemo still />
+          <DepartureBoard still />
         </div>
       </aside>
     </div>

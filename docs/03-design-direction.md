@@ -108,13 +108,15 @@ draws from the first stop to the last (300 ms). Dialogs fade in (120 ms).
 Nothing in the dashboard animates on page load.
 
 The public landing page (`/`) gets one orchestrated moment of its own. The hero
-rises in once, staggered 60 ms per element. Beside it, the relay demo loops on
-a single 6 s cycle: a request reaches the first provider, is rate limited,
-falls to the second and comes back with its `X-Fallback-Trail`. No other
+rises in once, staggered 60 ms per element. Beside it, the route's departure
+board loops on a single 6 s cycle: each numbered provider's status flips in
+turn, groq from "Waiting" to "429 rate limited", gemini through "Trying" to
+"200 in 412 ms", while openai stays "Not needed". Then the
+`X-Fallback-Trail` header appears. The auth pages show the same board still. No other
 section animates on scroll. Presses scale to 0.97.
 
-Rules for any new motion: animate only `transform` and `opacity` (the demo's
-stop colours are the one exception), ease-out, 120 to 500 ms for responses to
+Rules for any new motion: animate only `transform` and `opacity` (the board's
+number colours are the one exception), ease-out, 120 to 500 ms for responses to
 an action. Each looping or timed element's resting style is its finished state,
 so under `prefers-reduced-motion`, which turns all animation off, the page
 still tells the whole story.

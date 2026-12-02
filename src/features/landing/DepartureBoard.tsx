@@ -29,7 +29,7 @@ export function DepartureBoard({ still = false }: { still?: boolean }) {
           <span className="text-muted">Not needed</span>
         </Row>
       </ol>
-      <figcaption className="board-trail mt-3 overflow-x-auto rounded-control bg-relay-soft px-3 py-2 font-mono text-xs whitespace-nowrap">
+      <figcaption className="board-trail mt-3 overflow-x-auto rounded-control bg-relay-soft px-3 py-2 font-mono text-xs text-ink whitespace-nowrap">
         X-Fallback-Trail: groq:429, gemini:200
       </figcaption>
     </figure>

@@ -12,7 +12,8 @@ with one fixed rubric so that versions can be compared.
 | v0.1 | #1 | 1 | 2 | 4 | 4 | 2 | 4 | 4 | 1 | 22 |
 | v0.2 | #4 | 4 | 5 | 4 | 4 | 4 | 4 | 4 | 1 | 30 |
 | v0.3 | #5 | 4 | 5 | 4 | 4 | 4 | 4 | 4 | 1 | 30 |
-| v0.4 | departure board | 4 | 5 | 4 | 4 | 4 | 4 | 4 | 1 | 30 |
+| v0.4 | #6 | 4 | 5 | 4 | 4 | 4 | 4 | 4 | 1 | 30 |
+| v0.5 | crisp text | 4 | 5 | 4 | 5 | 4 | 4 | 4 | 1 | 31 |
 
 What moved from v0.1 to v0.2:
 
@@ -37,6 +38,11 @@ What moved from v0.3 to v0.4: no score. The hero's relay list became a
 departure board, picked from four options. It keeps the provider order and
 adds a third provider left on standby, and it matches the Routes editor
 inside the app. On a phone each model sits under its provider name.
+
+What moved from v0.4 to v0.5: brand consistency, 4 to 5. The type tokens
+were in rem on a 14px root, so every page set its documented 13 / 14 / 16 /
+20 / 28 px scale an eighth too small (labels at 11.4px). They are now pixels,
+and the landing board no longer blurs its text on Windows.
 
 ## Next
 

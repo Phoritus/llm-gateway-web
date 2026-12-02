@@ -14,7 +14,7 @@ with one fixed rubric so that versions can be compared.
 | v0.3 | #5 | 4 | 5 | 4 | 4 | 4 | 4 | 4 | 1 | 30 |
 | v0.4 | #6 | 4 | 5 | 4 | 4 | 4 | 4 | 4 | 1 | 30 |
 | v0.5 | crisp text | 4 | 5 | 4 | 5 | 4 | 4 | 4 | 1 | 31 |
-| v0.6 | docs | 4 | 5 | 4 | 5 | 4 | 4 | 4 | 1 | 31 |
+| v0.6 | #8 | 4 | 5 | 4 | 5 | 4 | 4 | 4 | 1 | 31 |
 
 What moved from v0.1 to v0.2:
 

@@ -11,7 +11,8 @@ with one fixed rubric so that versions can be compared.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | v0.1 | #1 | 1 | 2 | 4 | 4 | 2 | 4 | 4 | 1 | 22 |
 | v0.2 | #4 | 4 | 5 | 4 | 4 | 4 | 4 | 4 | 1 | 30 |
-| v0.3 | auth split layout | 4 | 5 | 4 | 4 | 4 | 4 | 4 | 1 | 30 |
+| v0.3 | #5 | 4 | 5 | 4 | 4 | 4 | 4 | 4 | 1 | 30 |
+| v0.4 | departure board | 4 | 5 | 4 | 4 | 4 | 4 | 4 | 1 | 30 |
 
 What moved from v0.1 to v0.2:
 
@@ -31,6 +32,11 @@ What moved from v0.2 to v0.3: no score. Sign-in and sign-up now show the
 relay beside the form at desktop width, so the step from the landing page to
 an account looks like the same product. That is continuity, which this rubric
 does not measure. Mobile keeps the single column.
+
+What moved from v0.3 to v0.4: no score. The hero's relay list became a
+departure board, picked from four options. It keeps the provider order and
+adds a third provider left on standby, and it matches the Routes editor
+inside the app. On a phone each model sits under its provider name.
 
 ## Next
 

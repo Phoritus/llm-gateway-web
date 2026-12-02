@@ -87,8 +87,9 @@
   animation: relay-draw 300ms ease-out;
 }
 
-/* Landing page. The hero enters once; the relay demo loops on one 6 s cycle,
-   and each piece's resting style is the end of the story (see RelayDemo). */
+/* Landing page. The hero enters once; the departure board loops on one 6 s
+   cycle. Each status's resting style is the end of the story, so with no
+   animation (reduced motion, or the still board) it shows the final board. */
 @keyframes rise {
   from { opacity: 0; transform: translateY(8px); }
 }
@@ -98,65 +99,62 @@
   animation-delay: calc(var(--i, 0) * 60ms);
 }
 
-.relay-demo * {
+.board-live * {
   animation-duration: 6s;
   animation-iteration-count: infinite;
-  animation-timing-function: ease-in-out;
+  animation-timing-function: ease-out;
 }
 
-@keyframes demo-packet {
-  0% { opacity: 0; transform: translateY(0); }
-  4% { opacity: 1; transform: translateY(0); }
-  22% { transform: translateY(64px); }
-  34% { transform: translateY(64px); }
-  50% { opacity: 1; transform: translateY(128px); }
-  60% { opacity: 0; transform: translateY(128px); }
-  100% { opacity: 0; transform: translateY(128px); }
-}
-.relay-demo-packet { opacity: 0; animation-name: demo-packet; }
+.board-status { display: grid; justify-items: end; }
+.board-status > * { grid-area: 1 / 1; white-space: nowrap; }
 
-@keyframes demo-trail {
-  0%, 4% { transform: scaleY(0); opacity: 1; }
-  22%, 34% { transform: scaleY(0.5); }
-  50%, 90% { transform: scaleY(1); opacity: 1; }
-  100% { transform: scaleY(1); opacity: 0; }
+@keyframes board-waiting {
+  0%, 24% { opacity: 1; }
+  27%, 100% { opacity: 0; }
 }
-.relay-demo-trail { animation-name: demo-trail; }
-
-@keyframes demo-stop1 {
-  0%, 21% { background: var(--color-line); }
-  24%, 92% { background: var(--color-fault); }
-  100% { background: var(--color-line); }
+@keyframes board-waiting-2 {
+  0%, 30% { opacity: 1; }
+  33%, 100% { opacity: 0; }
 }
-.relay-demo-stop1 { animation-name: demo-stop1; }
-
-@keyframes demo-stop2 {
-  0%, 49% { background: var(--color-line); }
-  52%, 92% { background: var(--color-relay); }
-  100% { background: var(--color-line); }
-}
-.relay-demo-stop2 { animation-name: demo-stop2; }
-
-@keyframes demo-fail {
-  0%, 23% { opacity: 0; transform: translateX(-4px); }
-  27%, 92% { opacity: 1; transform: none; }
+@keyframes board-failed {
+  0%, 26% { opacity: 0; transform: translateY(6px); }
+  30%, 92% { opacity: 1; transform: none; }
   100% { opacity: 0; }
 }
-.relay-demo-fail { animation-name: demo-fail; }
-
-@keyframes demo-ok {
-  0%, 51% { opacity: 0; transform: translateX(-4px); }
-  55%, 92% { opacity: 1; transform: none; }
+@keyframes board-trying {
+  0%, 32% { opacity: 0; transform: translateY(6px); }
+  35%, 55% { opacity: 1; transform: none; }
+  58%, 100% { opacity: 0; }
+}
+@keyframes board-answered {
+  0%, 57% { opacity: 0; transform: translateY(6px); }
+  61%, 92% { opacity: 1; transform: none; }
   100% { opacity: 0; }
 }
-.relay-demo-ok { animation-name: demo-ok; }
-
-@keyframes demo-reply {
-  0%, 56% { opacity: 0; transform: translateY(4px); }
-  62%, 92% { opacity: 1; transform: none; }
+@keyframes board-num-failed {
+  0%, 26% { background: var(--color-line); color: var(--color-ink); }
+  30%, 92% { background: var(--color-fault); color: #fff; }
+  100% { background: var(--color-line); color: var(--color-ink); }
+}
+@keyframes board-num-answered {
+  0%, 57% { background: var(--color-line); color: var(--color-ink); }
+  61%, 92% { background: var(--color-relay); color: var(--color-on-relay); }
+  100% { background: var(--color-line); color: var(--color-ink); }
+}
+@keyframes board-trail {
+  0%, 62% { opacity: 0; transform: translateY(4px); }
+  68%, 92% { opacity: 1; transform: none; }
   100% { opacity: 0; }
 }
-.relay-demo-reply { animation-name: demo-reply; }
+
+.board-waiting { opacity: 0; animation-name: board-waiting; }
+.board-waiting-2 { opacity: 0; animation-name: board-waiting-2; }
+.board-failed { animation-name: board-failed; }
+.board-trying { opacity: 0; animation-name: board-trying; }
+.board-answered { animation-name: board-answered; }
+.board-num-failed { animation-name: board-num-failed; }
+.board-num-answered { animation-name: board-num-answered; }
+.board-trail { animation-name: board-trail; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

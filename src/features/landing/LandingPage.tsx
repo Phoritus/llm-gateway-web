@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Activity, Gauge, KeyRound, MessagesSquare, Split, Wallet, Zap } from "lucide-react";
 import { meQuery } from "@/api/queries";
-import { RelayDemo } from "./RelayDemo";
+import { DepartureBoard } from "./DepartureBoard";
 
 const primaryLink =
   "inline-flex h-10 items-center rounded-control bg-relay px-4 text-sm font-medium text-on-relay transition-[filter,transform] hover:brightness-110 active:scale-[0.97]";
@@ -94,7 +94,7 @@ export function LandingPage() {
             </div>
           </div>
           <div className="rise" style={{ "--i": 3 } as React.CSSProperties}>
-            <RelayDemo />
+            <DepartureBoard />
           </div>
         </section>
 

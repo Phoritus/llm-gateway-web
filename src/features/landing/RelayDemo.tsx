@@ -1,10 +1,10 @@
 // One looping request: it reaches the first provider, is rate limited, falls
 // to the second and comes back. Every timed element shares the 6 s cycle in
 // styles.css, and its resting style is the finished state, so with reduced
-// motion the panel shows the whole trail at once.
-export function RelayDemo() {
+// motion, or with `still`, the panel shows the whole trail at once.
+export function RelayDemo({ still = false }: { still?: boolean }) {
   return (
-    <figure className="relay-demo rounded-panel border border-line bg-surface p-5 sm:p-6" aria-label="A request falling back from a rate-limited provider to the next one">
+    <figure className={`${still ? "relay-demo-still" : "relay-demo"} rounded-panel border border-line bg-surface p-5 sm:p-6`} aria-label="A request falling back from a rate-limited provider to the next one">
       <div className="relative">
         <span aria-hidden className="absolute left-2.75 top-8 h-32 w-0.5 bg-line" />
         <span aria-hidden className="relay-demo-trail absolute left-2.75 top-8 h-32 w-0.5 origin-top bg-relay" />

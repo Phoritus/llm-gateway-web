@@ -1,13 +1,13 @@
-import { Outlet } from "@tanstack/react-router";
+import { Link, Outlet } from "@tanstack/react-router";
 
 export function AuthLayout() {
   return (
     <div className="min-h-dvh grid place-items-center px-5 py-12">
       <div className="w-full max-w-[380px]">
-        <div className="mb-10 flex items-center gap-2.5 font-semibold">
+        <Link to="/" className="mb-10 flex w-fit items-center gap-2.5 font-semibold">
           <img src="/favicon.svg" alt="" className="size-7" />
           LLM Gateway
-        </div>
+        </Link>
         <Outlet />
       </div>
     </div>

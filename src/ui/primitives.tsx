@@ -33,7 +33,7 @@ export const Button = forwardRef<
       disabled={disabled || busy}
       aria-busy={busy || undefined}
       className={clsx(
-        "inline-flex items-center justify-center gap-1.5 rounded-control font-medium whitespace-nowrap transition-[filter,border-color,background-color] disabled:opacity-50 disabled:pointer-events-none",
+        "inline-flex items-center justify-center gap-1.5 rounded-control font-medium whitespace-nowrap transition-[filter,border-color,background-color,transform] active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none",
         size === "md" ? "h-9 px-3.5 text-sm" : "h-7 px-2.5 text-xs",
         variants[variant],
         className,

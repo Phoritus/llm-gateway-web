@@ -103,9 +103,21 @@ Route editor:
 
 ## Motion
 
-One deliberate moment: when a route saves, the relay line draws from the first
-stop to the last (300 ms). Dialogs fade in (120 ms). Nothing animates on page
-load. All of it is off under `prefers-reduced-motion`.
+Inside the dashboard, one deliberate moment: when a route saves, the relay line
+draws from the first stop to the last (300 ms). Dialogs fade in (120 ms).
+Nothing in the dashboard animates on page load.
+
+The public landing page (`/`) gets one orchestrated moment of its own. The hero
+rises in once, staggered 60 ms per element. Beside it, the relay demo loops on
+a single 6 s cycle: a request reaches the first provider, is rate limited,
+falls to the second and comes back with its `X-Fallback-Trail`. No other
+section animates on scroll. Presses scale to 0.97.
+
+Rules for any new motion: animate only `transform` and `opacity` (the demo's
+stop colours are the one exception), ease-out, 120 to 500 ms for responses to
+an action. Each looping or timed element's resting style is its finished state,
+so under `prefers-reduced-motion`, which turns all animation off, the page
+still tells the whole story.
 
 ## Review against the brief
 

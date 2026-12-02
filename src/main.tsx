@@ -8,7 +8,7 @@ import { queryClient } from "@/api/queries";
 import { router } from "@/router";
 import "./styles.css";
 
-const publicPaths = ["/login", "/signup", "/forgot-password", "/reset-password", "/verify-email"];
+const publicPaths = ["/", "/login", "/signup", "/forgot-password", "/reset-password", "/verify-email"];
 
 // A session that ends mid-use (expiry, sign-out elsewhere, a password reset)
 // sends the person to sign in and back to where they were.

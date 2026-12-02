@@ -20,7 +20,7 @@ import { meQuery, queryClient } from "@/api/queries";
 import { VerifyGate } from "@/features/auth/VerifyGate";
 
 const primary = [
-  { to: "/", label: "Overview", icon: Gauge },
+  { to: "/overview", label: "Overview", icon: Gauge },
   { to: "/routes", label: "Routes", icon: Split },
   { to: "/provider-keys", label: "Provider keys", icon: Waypoints },
   { to: "/gateway-keys", label: "Gateway keys", icon: KeyRound },
@@ -103,7 +103,7 @@ export function AppShell() {
 }
 
 function isActive(pathname: string, to: string) {
-  return to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`);
+  return pathname === to || pathname.startsWith(`${to}/`);
 }
 
 function NavItem({ to, label, icon: Icon, active }: { to: string; label: string; icon: typeof Gauge; active: boolean }) {
@@ -127,7 +127,7 @@ function NavItem({ to, label, icon: Icon, active }: { to: string; label: string;
 
 function Workspace({ name }: { name: string }) {
   return (
-    <Link to="/" className="flex items-center gap-2.5 px-2.5 font-semibold">
+    <Link to="/overview" className="flex items-center gap-2.5 px-2.5 font-semibold">
       <img src="/favicon.svg" alt="" className="size-6" />
       <span className="truncate">{name}</span>
     </Link>
